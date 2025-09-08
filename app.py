@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import time
 
+#function for calcculating the hash of file
 def calc_hash(file_path):
     hash_obj = hashlib.sha256()
     try:
@@ -14,6 +15,7 @@ def calc_hash(file_path):
     except IOError:
         return None
 
+#to create an json baseline of the files in the folder/diirectory
 def create_baseline(directory, baseline_file):
     baseline = {}
     for root, _, files in os.walk(directory):
@@ -27,6 +29,7 @@ def create_baseline(directory, baseline_file):
     print(f"Baseline created with {len(baseline)} files.")
     return baseline
 
+#to monitor the changes in the files for every 10 seconds
 def monitor_changes(directory, baseline_file, interval=10):
     if not os.path.exists(baseline_file):
         print("Baseline file not found. Please create a baseline first.")
@@ -64,6 +67,7 @@ def monitor_changes(directory, baseline_file, interval=10):
 
         time.sleep(interval)
 
+#main function
 if __name__ == "__main__":
     directory_to_monitor = " give the file path here (for hashing files and monitoring) "  # Change this to your target directory
     baseline_file = "baseline.json"
