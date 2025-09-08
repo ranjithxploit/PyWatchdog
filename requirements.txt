@@ -1,5 +1,2 @@
-hashlib
+#this are the correct requirements.txt , please install this using: pip install -r requirements.txt
 pathlib
-os
-json
-time
